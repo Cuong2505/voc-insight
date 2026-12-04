@@ -19,7 +19,8 @@ import pandas as pd  # noqa: E402
 import plotly.express as px  # noqa: E402
 import streamlit as st  # noqa: E402
 
-from voc.analytics import aspect_sentiment_counts, negative_share, spike_alerts, weekly_counts  # noqa: E402
+from voc.analytics import (  # noqa: E402
+    aspect_sentiment_counts, negative_share, spike_alerts, weekly_counts, weekly_volume)
 from voc.preprocess import ASPECTS  # noqa: E402
 
 DB_PATH = Path(os.environ.get("VOC_DB", "data/voc.db"))
@@ -153,7 +154,12 @@ with tab_overview:
 with tab_trend:
     pick = st.multiselect("Khía cạnh", list(ASPECTS), default=["BATTERY", "PERFORMANCE", "FEATURES", "SER&ACC"],
                           format_func=ASPECT_VI.get)
-    share = negative_share(m)
+    # Relative dates ('2 tuần trước') are only known to the week and would pile up just before the crawl
+    # date, creating fake spikes, so trends use exact dates only.
+    m_exact = m[m["date_approx"] == 0]
+    st.caption(f"Xu hướng chỉ dùng {m_exact['comment_id'].nunique():,} bình luận có ngày chính xác "
+               "(bỏ các bình luận ghi '… trước').".replace(",", "."))
+    share = negative_share(m_exact)
     if len(share):
         share = share[pick].loc["2019-01-01":]
         share.columns = share.columns.map(ASPECT_VI)
@@ -161,17 +167,23 @@ with tab_trend:
                                                    "variable": "Khía cạnh"},
                       title="Tỉ lệ lượt nhắc tiêu cực theo tháng")
         fig.update_yaxes(tickformat=".0%")
+        fig.update_layout(legend_title_text="Khía cạnh")
         st.plotly_chart(fig, width="stretch")
 
-    weekly = weekly_counts(m)
-    alerts = spike_alerts(weekly)
+    weekly = weekly_counts(m_exact)
+    if len(weekly):  # drop the last week if it is not complete
+        last_day = m_exact["created"].max()
+        weekly = weekly[weekly.index + pd.Timedelta(days=6) <= last_day]
+    alerts = spike_alerts(weekly, volume=weekly_volume(m_exact, weekly.index)) if len(weekly) else spike_alerts(weekly)
     st.subheader("Cảnh báo phàn nàn tăng đột biến")
-    st.caption("Một tuần bị cảnh báo khi số lượt tiêu cực của một khía cạnh vượt trung bình + 2 độ lệch chuẩn "
-               "của 8 tuần trước đó (và có ít nhất 5 lượt).")
+    st.caption("Tỉ lệ phàn nàn = số lượt tiêu cực về một khía cạnh / số bình luận trong tuần (để không nhầm "
+               "lượng bình luận tăng với phàn nàn tăng). Một tuần bị cảnh báo khi tỉ lệ này vượt trung bình + 3 độ "
+               "lệch chuẩn của 8 tuần trước đó và có ít nhất 5 lượt tiêu cực.")
     if len(weekly):
         w = weekly[pick].loc["2019-01-01":]
         w.columns = w.columns.map(ASPECT_VI)
         fig = px.line(w, labels={"value": "Lượt tiêu cực / tuần", "created": "Tuần", "variable": "Khía cạnh"})
+        fig.update_layout(legend_title_text="Khía cạnh")
         a = alerts[alerts["aspect"].isin(pick)]
         if len(a):
             fig.add_scatter(x=a["week"], y=a["count"], mode="markers", name="Cảnh báo",
@@ -180,8 +192,11 @@ with tab_trend:
     if len(alerts):
         show = alerts.sort_values("week", ascending=False).assign(
             aspect=lambda d: d["aspect"].map(ASPECT_VI), week=lambda d: d["week"].dt.date)
+        for col in ("value", "baseline", "threshold"):
+            show[col] = (show[col] * 100).round(1)
         st.dataframe(show.rename(columns={"week": "Tuần", "aspect": "Khía cạnh", "count": "Lượt tiêu cực",
-                                          "baseline": "Trung bình 8 tuần", "threshold": "Ngưỡng"}),
+                                          "value": "Tỉ lệ phàn nàn (%)", "baseline": "Trung bình 8 tuần (%)",
+                                          "threshold": "Ngưỡng (%)"}),
                      hide_index=True, width="stretch")
     else:
         st.info("Không có cảnh báo trong khoảng thời gian đã chọn.")

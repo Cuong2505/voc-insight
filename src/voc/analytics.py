@@ -32,20 +32,38 @@ def negative_share(mentions: pd.DataFrame, freq: str = "MS") -> pd.DataFrame:
     return g.reindex(columns=list(ASPECTS))
 
 
-def spike_alerts(weekly: pd.DataFrame, window: int = 8, z: float = 2.0, min_count: int = 5) -> pd.DataFrame:
-    """Flag weeks where an aspect's complaints exceed mean + z·std of the previous ``window`` weeks.
+def weekly_volume(mentions: pd.DataFrame, index: pd.Index | None = None) -> pd.Series:
+    """Number of distinct comments per week (same week boundaries as :func:`weekly_counts`)."""
+    c = mentions.dropna(subset=["created"]).drop_duplicates("comment_id").set_index("created")
+    vol = c.resample("W-MON", label="left", closed="left").size()
+    return vol.reindex(index, fill_value=0) if index is not None else vol
 
-    Also requires at least ``min_count`` complaints and growth over the baseline mean, so that
-    noise on tiny counts is not reported. Returns rows: week, aspect, count, baseline, threshold.
+
+def spike_alerts(weekly: pd.DataFrame, volume: pd.Series | None = None, window: int = 8, z: float = 3.0,
+                 min_count: int = 5) -> pd.DataFrame:
+    """Flag weeks where an aspect's complaints jump above their recent level.
+
+    The signal is the weekly complaint count, or, when ``volume`` (comments per week) is given, the complaint
+    rate = complaints / comments, which removes the effect of a growing comment volume. A week is flagged
+    when the signal exceeds mean + z·std of the previous ``window`` weeks (std floored to avoid alerts on
+    flat series) and the raw count is at least ``min_count``.
+    Returns rows: week, aspect, count, value, baseline, threshold (value/baseline/threshold are rates if
+    ``volume`` is given, otherwise counts).
     """
+    signal = weekly.astype(float)
+    floor = 1.0
+    if volume is not None:
+        signal = signal.div(volume.reindex(weekly.index).clip(lower=1), axis=0)
+        floor = 0.02
     rows = []
     for aspect in weekly.columns:
-        s = weekly[aspect].astype(float)
+        s = signal[aspect]
         prev = s.shift(1).rolling(window, min_periods=window)
         mean, std = prev.mean(), prev.std(ddof=0)
-        thr = mean + z * std.clip(lower=1.0)
-        hit = (s > thr) & (s >= min_count)
+        thr = mean + z * std.clip(lower=floor)
+        hit = (s > thr) & (weekly[aspect] >= min_count)
         for week in s.index[hit.fillna(False)]:
-            rows.append({"week": week, "aspect": aspect, "count": int(s[week]),
-                         "baseline": round(float(mean[week]), 1), "threshold": round(float(thr[week]), 1)})
-    return pd.DataFrame(rows, columns=["week", "aspect", "count", "baseline", "threshold"])
+            rows.append({"week": week, "aspect": aspect, "count": int(weekly.at[week, aspect]),
+                         "value": round(float(s[week]), 3), "baseline": round(float(mean[week]), 3),
+                         "threshold": round(float(thr[week]), 3)})
+    return pd.DataFrame(rows, columns=["week", "aspect", "count", "value", "baseline", "threshold"])

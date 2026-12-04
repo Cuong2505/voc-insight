@@ -39,7 +39,8 @@ def build_demo_db(db_path: str | Path, predictions: Path = PREDICTIONS, raw_dir:
         for r in df.itertuples(index=False):
             ext_id = f"{r.type}:{r.index}"
             rows.append({"text": r.comment, "aspects": grouped.get(ext_id, []), "source": "uit-visfd",
-                         "ext_id": ext_id, "n_star": int(r.n_star), "created": parse_date(r.date_time)})
+                         "ext_id": ext_id, "n_star": int(r.n_star), "created": parse_date(r.date_time),
+                         "date_approx": "trước" in str(r.date_time)})
         insert_many(conn, rows)
         return count_comments(conn)
     finally:

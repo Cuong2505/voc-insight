@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from voc.analytics import aspect_sentiment_counts, spike_alerts, weekly_counts
+from voc.analytics import aspect_sentiment_counts, spike_alerts, weekly_counts, weekly_volume
 from voc.serving import format_predictions
 from voc.preprocess import LABEL_INDEX
 
@@ -33,6 +33,17 @@ def test_spike_alert_detects_last_week_only() -> None:
     alerts = spike_alerts(weekly)
     assert alerts["aspect"].tolist() == ["BATTERY"]
     assert alerts["week"].iloc[0] == pd.Timestamp("2020-03-23")
+
+
+def test_spike_alert_on_rate_ignores_volume_growth() -> None:
+    m = _mentions()
+    weekly = weekly_counts(m)
+    # Same spike in counts, but total volume grew 10x that week -> complaint rate is flat, no alert.
+    volume = weekly_volume(m, weekly.index) * 0 + 4
+    volume.iloc[-1] = 40
+    assert spike_alerts(weekly, volume=volume).empty
+    # With flat volume the rate spikes too.
+    assert spike_alerts(weekly, volume=volume * 0 + 40)["aspect"].tolist() == ["BATTERY"]
 
 
 def test_format_predictions_confidence_and_order() -> None:
