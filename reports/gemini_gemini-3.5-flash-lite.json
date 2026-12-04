@@ -1,0 +1,2818 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "v1",
+  "batch_size": 10,
+  "n_comments": 300,
+  "n_requests": 30,
+  "retries": 5,
+  "metrics": {
+    "summary": {
+      "aspect_sentiment_macro_f1": 0.7430191670287896,
+      "aspect_detection_macro_f1": 0.8294653905162914,
+      "label_macro_f1": 0.6000060022220828,
+      "micro_f1": 0.7870967741935484
+    },
+    "per_aspect": {
+      "BATTERY": {
+        "detection": 0.98,
+        "sentiment": 0.84,
+        "support": 147
+      },
+      "CAMERA": {
+        "detection": 0.9502762430939227,
+        "sentiment": 0.850828729281768,
+        "support": 88
+      },
+      "DESIGN": {
+        "detection": 0.8571428571428571,
+        "sentiment": 0.8571428571428571,
+        "support": 52
+      },
+      "FEATURES": {
+        "detection": 0.8258706467661692,
+        "sentiment": 0.7562189054726368,
+        "support": 105
+      },
+      "GENERAL": {
+        "detection": 0.8783068783068783,
+        "sentiment": 0.8359788359788359,
+        "support": 191
+      },
+      "PERFORMANCE": {
+        "detection": 0.9245901639344263,
+        "sentiment": 0.8590163934426229,
+        "support": 154
+      },
+      "PRICE": {
+        "detection": 0.9079754601226994,
+        "sentiment": 0.5030674846625767,
+        "support": 79
+      },
+      "SCREEN": {
+        "detection": 0.6808510638297872,
+        "sentiment": 0.6382978723404256,
+        "support": 34
+      },
+      "SER&ACC": {
+        "detection": 0.7441860465116279,
+        "sentiment": 0.7441860465116279,
+        "support": 70
+      },
+      "STORAGE": {
+        "detection": 0.5454545454545454,
+        "sentiment": 0.5454545454545454,
+        "support": 3
+      }
+    }
+  },
+  "tokens": {
+    "input": 30389,
+    "output_incl_thinking": 20611,
+    "input_per_comment": 101.29666666666667,
+    "output_per_comment": 68.70333333333333
+  },
+  "latency": {
+    "mean_s_per_request": 4.479808836666537,
+    "p95_s_per_request": 7.138086074998862,
+    "ms_per_comment_amortized": 447.9808836666537
+  },
+  "predictions": [
+    {
+      "row": 14,
+      "index": 8912,
+      "pred": [
+        "SCREEN#Positive",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "DESIGN#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 42,
+      "index": 8940,
+      "pred": [
+        "BATTERY#Positive",
+        "CAMERA#Positive",
+        "SER&ACC#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 47,
+      "index": 8945,
+      "pred": [
+        "BATTERY#Negative",
+        "SCREEN#Negative",
+        "PERFORMANCE#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 48,
+      "index": 8946,
+      "pred": [
+        "PRICE#Negative",
+        "CAMERA#Negative",
+        "BATTERY#Negative",
+        "FEATURES#Negative",
+        "DESIGN#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 50,
+      "index": 8948,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "CAMERA#Neutral",
+        "PRICE#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 63,
+      "index": 8961,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 71,
+      "index": 8969,
+      "pred": [
+        "DESIGN#Positive",
+        "CAMERA#Negative",
+        "PERFORMANCE#Negative",
+        "BATTERY#Positive"
+      ]
+    },
+    {
+      "row": 76,
+      "index": 8974,
+      "pred": [
+        "SER&ACC#Positive",
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "SCREEN#Positive",
+        "CAMERA#Neutral"
+      ]
+    },
+    {
+      "row": 86,
+      "index": 8984,
+      "pred": [
+        "FEATURES#Negative",
+        "CAMERA#Negative",
+        "BATTERY#Neutral"
+      ]
+    },
+    {
+      "row": 90,
+      "index": 8988,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 120,
+      "index": 9018,
+      "pred": [
+        "SCREEN#Negative",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 125,
+      "index": 9023,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 133,
+      "index": 9031,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "PRICE#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 143,
+      "index": 9041,
+      "pred": [
+        "GENERAL#Neutral"
+      ]
+    },
+    {
+      "row": 152,
+      "index": 9050,
+      "pred": [
+        "PRICE#Positive",
+        "CAMERA#Positive",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 162,
+      "index": 9060,
+      "pred": [
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 165,
+      "index": 9063,
+      "pred": [
+        "CAMERA#Negative",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 169,
+      "index": 9067,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive"
+      ]
+    },
+    {
+      "row": 171,
+      "index": 9069,
+      "pred": [
+        "PRICE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 180,
+      "index": 9078,
+      "pred": [
+        "PRICE#Negative",
+        "BATTERY#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 182,
+      "index": 9080,
+      "pred": [
+        "GENERAL#Positive",
+        "CAMERA#Positive",
+        "BATTERY#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 183,
+      "index": 9081,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 185,
+      "index": 9083,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Neutral"
+      ]
+    },
+    {
+      "row": 186,
+      "index": 9084,
+      "pred": [
+        "SCREEN#Negative",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 188,
+      "index": 9086,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 195,
+      "index": 9093,
+      "pred": [
+        "GENERAL#Negative",
+        "SCREEN#Negative",
+        "PERFORMANCE#Negative",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 205,
+      "index": 9103,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 206,
+      "index": 9104,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 222,
+      "index": 9120,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "CAMERA#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 225,
+      "index": 9123,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "SER&ACC#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 234,
+      "index": 9132,
+      "pred": [
+        "BATTERY#Negative",
+        "SCREEN#Negative",
+        "FEATURES#Negative",
+        "SER&ACC#Neutral",
+        "PRICE#Neutral"
+      ]
+    },
+    {
+      "row": 248,
+      "index": 9146,
+      "pred": [
+        "DESIGN#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 250,
+      "index": 9148,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "SCREEN#Negative",
+        "BATTERY#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 259,
+      "index": 9157,
+      "pred": [
+        "SCREEN#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "BATTERY#Positive",
+        "DESIGN#Positive",
+        "PRICE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 262,
+      "index": 9160,
+      "pred": [
+        "FEATURES#Negative",
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 273,
+      "index": 9171,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 282,
+      "index": 9180,
+      "pred": [
+        "GENERAL#Neutral",
+        "CAMERA#Neutral",
+        "BATTERY#Negative",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 285,
+      "index": 9183,
+      "pred": [
+        "GENERAL#Positive",
+        "DESIGN#Positive"
+      ]
+    },
+    {
+      "row": 303,
+      "index": 9201,
+      "pred": [
+        "GENERAL#Negative",
+        "BATTERY#Negative",
+        "SER&ACC#Neutral"
+      ]
+    },
+    {
+      "row": 305,
+      "index": 9203,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 315,
+      "index": 9213,
+      "pred": [
+        "BATTERY#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 320,
+      "index": 9218,
+      "pred": [
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 322,
+      "index": 9220,
+      "pred": [
+        "CAMERA#Negative",
+        "DESIGN#Positive",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 324,
+      "index": 9222,
+      "pred": [
+        "DESIGN#Negative",
+        "BATTERY#Negative",
+        "CAMERA#Negative",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 332,
+      "index": 9230,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "BATTERY#Positive",
+        "FEATURES#Positive",
+        "SCREEN#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 338,
+      "index": 9236,
+      "pred": [
+        "GENERAL#Positive",
+        "FEATURES#Positive",
+        "BATTERY#Positive"
+      ]
+    },
+    {
+      "row": 349,
+      "index": 9247,
+      "pred": [
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 350,
+      "index": 9248,
+      "pred": [
+        "BATTERY#Positive",
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive"
+      ]
+    },
+    {
+      "row": 355,
+      "index": 9253,
+      "pred": [
+        "SCREEN#Negative",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 356,
+      "index": 9254,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 372,
+      "index": 9270,
+      "pred": [
+        "PRICE#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 378,
+      "index": 9276,
+      "pred": [
+        "PRICE#Positive",
+        "BATTERY#Positive",
+        "STORAGE#Positive",
+        "SCREEN#Positive",
+        "DESIGN#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 380,
+      "index": 9278,
+      "pred": [
+        "PRICE#Negative"
+      ]
+    },
+    {
+      "row": 382,
+      "index": 9280,
+      "pred": [
+        "PRICE#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "FEATURES#Positive",
+        "SCREEN#Negative"
+      ]
+    },
+    {
+      "row": 384,
+      "index": 9282,
+      "pred": [
+        "PERFORMANCE#Neutral",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 389,
+      "index": 9287,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 390,
+      "index": 9288,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "SCREEN#Negative"
+      ]
+    },
+    {
+      "row": 405,
+      "index": 9303,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Negative",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 409,
+      "index": 9307,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "DESIGN#Positive"
+      ]
+    },
+    {
+      "row": 434,
+      "index": 9332,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 443,
+      "index": 9341,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "FEATURES#Positive",
+        "CAMERA#Positive",
+        "BATTERY#Positive"
+      ]
+    },
+    {
+      "row": 444,
+      "index": 9342,
+      "pred": [
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 454,
+      "index": 9352,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive"
+      ]
+    },
+    {
+      "row": 484,
+      "index": 9382,
+      "pred": [
+        "GENERAL#Positive",
+        "PRICE#Neutral",
+        "SER&ACC#Positive",
+        "BATTERY#Positive",
+        "FEATURES#Positive",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 501,
+      "index": 9399,
+      "pred": [
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 504,
+      "index": 9402,
+      "pred": [
+        "BATTERY#Positive",
+        "PERFORMANCE#Negative",
+        "SCREEN#Negative"
+      ]
+    },
+    {
+      "row": 543,
+      "index": 9441,
+      "pred": [
+        "GENERAL#Positive",
+        "CAMERA#Neutral",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 557,
+      "index": 9455,
+      "pred": [
+        "BATTERY#Negative",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 562,
+      "index": 9460,
+      "pred": [
+        "SER&ACC#Positive",
+        "PRICE#Neutral",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 563,
+      "index": 9461,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "DESIGN#Positive",
+        "BATTERY#Neutral",
+        "CAMERA#Positive",
+        "PRICE#Neutral",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 566,
+      "index": 9464,
+      "pred": [
+        "SCREEN#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 571,
+      "index": 9469,
+      "pred": [
+        "BATTERY#Negative",
+        "GENERAL#Neutral"
+      ]
+    },
+    {
+      "row": 582,
+      "index": 9480,
+      "pred": [
+        "BATTERY#Neutral",
+        "SCREEN#Negative",
+        "FEATURES#Positive"
+      ]
+    },
+    {
+      "row": 584,
+      "index": 9482,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 591,
+      "index": 9489,
+      "pred": [
+        "DESIGN#Positive",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "PRICE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 608,
+      "index": 9506,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 610,
+      "index": 9508,
+      "pred": [
+        "STORAGE#Neutral",
+        "PERFORMANCE#Positive",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 626,
+      "index": 9524,
+      "pred": [
+        "PRICE#Positive",
+        "SER&ACC#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 628,
+      "index": 9526,
+      "pred": [
+        "DESIGN#Positive",
+        "BATTERY#Positive",
+        "FEATURES#Positive",
+        "CAMERA#Positive",
+        "PERFORMANCE#Positive",
+        "SCREEN#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 632,
+      "index": 9530,
+      "pred": [
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 637,
+      "index": 9535,
+      "pred": [
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 646,
+      "index": 9544,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 648,
+      "index": 9546,
+      "pred": [
+        "SCREEN#Negative",
+        "FEATURES#Negative",
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 656,
+      "index": 9554,
+      "pred": [
+        "GENERAL#Positive",
+        "DESIGN#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "BATTERY#Positive"
+      ]
+    },
+    {
+      "row": 657,
+      "index": 9555,
+      "pred": [
+        "DESIGN#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 660,
+      "index": 9558,
+      "pred": [
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 667,
+      "index": 9565,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "DESIGN#Negative",
+        "PRICE#Neutral"
+      ]
+    },
+    {
+      "row": 671,
+      "index": 9569,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "PRICE#Neutral",
+        "SCREEN#Positive",
+        "CAMERA#Positive",
+        "FEATURES#Positive"
+      ]
+    },
+    {
+      "row": 697,
+      "index": 9595,
+      "pred": [
+        "STORAGE#Negative",
+        "PERFORMANCE#Negative",
+        "SCREEN#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 699,
+      "index": 9597,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "BATTERY#Positive"
+      ]
+    },
+    {
+      "row": 716,
+      "index": 9614,
+      "pred": [
+        "GENERAL#Positive",
+        "CAMERA#Positive",
+        "SCREEN#Positive"
+      ]
+    },
+    {
+      "row": 718,
+      "index": 9616,
+      "pred": [
+        "SER&ACC#Positive",
+        "PERFORMANCE#Positive",
+        "SCREEN#Negative"
+      ]
+    },
+    {
+      "row": 719,
+      "index": 9617,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 721,
+      "index": 9619,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "DESIGN#Negative"
+      ]
+    },
+    {
+      "row": 726,
+      "index": 9624,
+      "pred": [
+        "PRICE#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 728,
+      "index": 9626,
+      "pred": [
+        "BATTERY#Negative",
+        "FEATURES#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 735,
+      "index": 9633,
+      "pred": [
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 737,
+      "index": 9635,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 760,
+      "index": 9658,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 766,
+      "index": 9664,
+      "pred": [
+        "GENERAL#Positive",
+        "DESIGN#Positive",
+        "FEATURES#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 778,
+      "index": 9676,
+      "pred": [
+        "DESIGN#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 781,
+      "index": 9679,
+      "pred": [
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 785,
+      "index": 9683,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 804,
+      "index": 9702,
+      "pred": [
+        "BATTERY#Negative",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 817,
+      "index": 9715,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 835,
+      "index": 9733,
+      "pred": [
+        "FEATURES#Positive",
+        "GENERAL#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 844,
+      "index": 9742,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 846,
+      "index": 9744,
+      "pred": [
+        "CAMERA#Negative",
+        "SCREEN#Negative",
+        "BATTERY#Negative",
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 848,
+      "index": 9746,
+      "pred": [
+        "GENERAL#Positive",
+        "FEATURES#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 853,
+      "index": 9751,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "CAMERA#Neutral",
+        "BATTERY#Negative",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 866,
+      "index": 9764,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 873,
+      "index": 9771,
+      "pred": [
+        "BATTERY#Negative",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 875,
+      "index": 9773,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "BATTERY#Negative",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 876,
+      "index": 9774,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 878,
+      "index": 9776,
+      "pred": [
+        "PRICE#Positive",
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive"
+      ]
+    },
+    {
+      "row": 880,
+      "index": 9778,
+      "pred": [
+        "BATTERY#Positive",
+        "CAMERA#Negative",
+        "PRICE#Neutral",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 899,
+      "index": 9797,
+      "pred": [
+        "FEATURES#Negative",
+        "PERFORMANCE#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 901,
+      "index": 9799,
+      "pred": [
+        "BATTERY#Negative",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 902,
+      "index": 9800,
+      "pred": [
+        "DESIGN#Positive",
+        "CAMERA#Positive",
+        "SCREEN#Positive",
+        "PRICE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 903,
+      "index": 9801,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 919,
+      "index": 9817,
+      "pred": [
+        "GENERAL#Negative",
+        "CAMERA#Neutral"
+      ]
+    },
+    {
+      "row": 923,
+      "index": 9821,
+      "pred": [
+        "GENERAL#Negative",
+        "FEATURES#Negative",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 924,
+      "index": 9822,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "SER&ACC#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 934,
+      "index": 9832,
+      "pred": [
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 935,
+      "index": 9833,
+      "pred": [
+        "SCREEN#Negative",
+        "GENERAL#Negative",
+        "PRICE#Negative"
+      ]
+    },
+    {
+      "row": 936,
+      "index": 9834,
+      "pred": [
+        "SCREEN#Positive",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 941,
+      "index": 9839,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "SCREEN#Positive",
+        "CAMERA#Positive",
+        "STORAGE#Positive"
+      ]
+    },
+    {
+      "row": 951,
+      "index": 9849,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive"
+      ]
+    },
+    {
+      "row": 957,
+      "index": 9855,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "SCREEN#Negative"
+      ]
+    },
+    {
+      "row": 958,
+      "index": 9856,
+      "pred": [
+        "FEATURES#Negative",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 960,
+      "index": 9858,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 964,
+      "index": 9862,
+      "pred": [
+        "GENERAL#Positive",
+        "PRICE#Positive",
+        "SCREEN#Negative"
+      ]
+    },
+    {
+      "row": 969,
+      "index": 9867,
+      "pred": [
+        "SCREEN#Negative",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 973,
+      "index": 9871,
+      "pred": [
+        "GENERAL#Negative",
+        "PRICE#Negative",
+        "DESIGN#Neutral",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 974,
+      "index": 9872,
+      "pred": [
+        "GENERAL#Negative",
+        "PERFORMANCE#Negative",
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 975,
+      "index": 9873,
+      "pred": [
+        "SER&ACC#Positive",
+        "FEATURES#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 978,
+      "index": 9876,
+      "pred": [
+        "SCREEN#Negative",
+        "PRICE#Neutral",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 979,
+      "index": 9877,
+      "pred": [
+        "DESIGN#Positive",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 985,
+      "index": 9883,
+      "pred": [
+        "DESIGN#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "SCREEN#Negative",
+        "GENERAL#Positive",
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 996,
+      "index": 9894,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Negative",
+        "BATTERY#Positive"
+      ]
+    },
+    {
+      "row": 998,
+      "index": 9896,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1018,
+      "index": 9916,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "PRICE#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 1028,
+      "index": 9926,
+      "pred": [
+        "GENERAL#Positive",
+        "FEATURES#Negative",
+        "PRICE#Neutral",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 1030,
+      "index": 9928,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Negative",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 1045,
+      "index": 9943,
+      "pred": [
+        "DESIGN#Positive",
+        "BATTERY#Positive",
+        "FEATURES#Negative",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 1047,
+      "index": 9945,
+      "pred": [
+        "FEATURES#Negative",
+        "BATTERY#Neutral",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 1048,
+      "index": 9946,
+      "pred": [
+        "SCREEN#Negative",
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 1051,
+      "index": 9949,
+      "pred": [
+        "GENERAL#Negative",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 1053,
+      "index": 9951,
+      "pred": [
+        "BATTERY#Positive",
+        "FEATURES#Negative",
+        "PERFORMANCE#Negative",
+        "GENERAL#Neutral",
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 1054,
+      "index": 9952,
+      "pred": [
+        "GENERAL#Neutral",
+        "CAMERA#Positive"
+      ]
+    },
+    {
+      "row": 1061,
+      "index": 9959,
+      "pred": [
+        "GENERAL#Positive",
+        "FEATURES#Negative",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 1063,
+      "index": 9961,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1065,
+      "index": 9963,
+      "pred": [
+        "GENERAL#Positive",
+        "FEATURES#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "SCREEN#Positive",
+        "PRICE#Neutral"
+      ]
+    },
+    {
+      "row": 1073,
+      "index": 9971,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "FEATURES#Positive",
+        "SCREEN#Positive"
+      ]
+    },
+    {
+      "row": 1074,
+      "index": 9972,
+      "pred": [
+        "SCREEN#Negative",
+        "PERFORMANCE#Negative",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 1082,
+      "index": 9980,
+      "pred": [
+        "PRICE#Negative",
+        "FEATURES#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 1083,
+      "index": 9981,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "DESIGN#Positive",
+        "BATTERY#Neutral",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 1085,
+      "index": 9983,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "FEATURES#Negative",
+        "CAMERA#Negative",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1130,
+      "index": 10028,
+      "pred": [
+        "BATTERY#Negative",
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 1131,
+      "index": 10029,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1138,
+      "index": 10036,
+      "pred": [
+        "FEATURES#Positive"
+      ]
+    },
+    {
+      "row": 1150,
+      "index": 10048,
+      "pred": [
+        "DESIGN#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "PRICE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1155,
+      "index": 10053,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 1158,
+      "index": 10056,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 1159,
+      "index": 10057,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1160,
+      "index": 10058,
+      "pred": [
+        "BATTERY#Positive",
+        "CAMERA#Positive",
+        "PERFORMANCE#Positive",
+        "DESIGN#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1161,
+      "index": 10059,
+      "pred": [
+        "DESIGN#Positive",
+        "PERFORMANCE#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 1177,
+      "index": 10075,
+      "pred": [
+        "GENERAL#Positive",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 1179,
+      "index": 10077,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive"
+      ]
+    },
+    {
+      "row": 1199,
+      "index": 10097,
+      "pred": [
+        "PRICE#Positive",
+        "BATTERY#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1209,
+      "index": 10107,
+      "pred": [
+        "GENERAL#Positive",
+        "FEATURES#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 1240,
+      "index": 10138,
+      "pred": [
+        "DESIGN#Positive",
+        "BATTERY#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1242,
+      "index": 10140,
+      "pred": [
+        "GENERAL#Positive",
+        "PRICE#Positive",
+        "FEATURES#Neutral"
+      ]
+    },
+    {
+      "row": 1246,
+      "index": 10144,
+      "pred": [
+        "SER&ACC#Positive",
+        "FEATURES#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1255,
+      "index": 10153,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "SER&ACC#Neutral"
+      ]
+    },
+    {
+      "row": 1261,
+      "index": 10159,
+      "pred": [
+        "GENERAL#Negative",
+        "BATTERY#Negative",
+        "PERFORMANCE#Negative",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 1264,
+      "index": 10162,
+      "pred": [
+        "BATTERY#Negative",
+        "PERFORMANCE#Negative",
+        "SER&ACC#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 1265,
+      "index": 10163,
+      "pred": [
+        "GENERAL#Positive",
+        "SER&ACC#Positive",
+        "SCREEN#Positive"
+      ]
+    },
+    {
+      "row": 1272,
+      "index": 10170,
+      "pred": [
+        "PRICE#Neutral",
+        "PERFORMANCE#Positive",
+        "DESIGN#Positive",
+        "SCREEN#Positive",
+        "CAMERA#Neutral",
+        "BATTERY#Positive",
+        "FEATURES#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1283,
+      "index": 10181,
+      "pred": [
+        "DESIGN#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 1285,
+      "index": 10183,
+      "pred": [
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "PRICE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1288,
+      "index": 10186,
+      "pred": [
+        "FEATURES#Negative",
+        "BATTERY#Negative",
+        "PERFORMANCE#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 1296,
+      "index": 10194,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "FEATURES#Negative",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1303,
+      "index": 10201,
+      "pred": [
+        "SCREEN#Positive",
+        "DESIGN#Positive",
+        "BATTERY#Positive",
+        "GENERAL#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 1333,
+      "index": 10231,
+      "pred": [
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "FEATURES#Negative",
+        "CAMERA#Negative",
+        "PRICE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1337,
+      "index": 10235,
+      "pred": [
+        "FEATURES#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1339,
+      "index": 10237,
+      "pred": [
+        "SCREEN#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 1342,
+      "index": 10240,
+      "pred": [
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1343,
+      "index": 10241,
+      "pred": [
+        "DESIGN#Positive",
+        "SCREEN#Positive",
+        "BATTERY#Neutral"
+      ]
+    },
+    {
+      "row": 1347,
+      "index": 10245,
+      "pred": [
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "PRICE#Neutral",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1350,
+      "index": 10248,
+      "pred": [
+        "CAMERA#Negative",
+        "PRICE#Negative"
+      ]
+    },
+    {
+      "row": 1355,
+      "index": 10253,
+      "pred": [
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 1357,
+      "index": 10255,
+      "pred": [
+        "PRICE#Positive",
+        "BATTERY#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1363,
+      "index": 10261,
+      "pred": [
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1367,
+      "index": 10265,
+      "pred": [
+        "PRICE#Positive",
+        "PERFORMANCE#Positive",
+        "DESIGN#Positive",
+        "CAMERA#Positive"
+      ]
+    },
+    {
+      "row": 1372,
+      "index": 10270,
+      "pred": [
+        "DESIGN#Positive",
+        "CAMERA#Positive",
+        "BATTERY#Positive",
+        "STORAGE#Negative",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1376,
+      "index": 10274,
+      "pred": [
+        "DESIGN#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Neutral",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 1377,
+      "index": 10275,
+      "pred": [
+        "FEATURES#Negative",
+        "SCREEN#Negative",
+        "SER&ACC#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 1380,
+      "index": 10278,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1385,
+      "index": 10283,
+      "pred": [
+        "BATTERY#Negative",
+        "PERFORMANCE#Negative",
+        "GENERAL#Negative",
+        "SER&ACC#Neutral"
+      ]
+    },
+    {
+      "row": 1391,
+      "index": 10289,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1407,
+      "index": 10305,
+      "pred": [
+        "FEATURES#Negative",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 1408,
+      "index": 10306,
+      "pred": [
+        "SCREEN#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 1425,
+      "index": 10323,
+      "pred": [
+        "CAMERA#Negative",
+        "PERFORMANCE#Neutral",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1433,
+      "index": 10331,
+      "pred": [
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1434,
+      "index": 10332,
+      "pred": [
+        "DESIGN#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "BATTERY#Neutral",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1439,
+      "index": 10337,
+      "pred": [
+        "FEATURES#Negative",
+        "BATTERY#Negative",
+        "PERFORMANCE#Neutral",
+        "SER&ACC#Positive",
+        "GENERAL#Neutral"
+      ]
+    },
+    {
+      "row": 1446,
+      "index": 10344,
+      "pred": [
+        "CAMERA#Negative",
+        "PRICE#Neutral",
+        "PERFORMANCE#Negative",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1462,
+      "index": 10360,
+      "pred": [
+        "SCREEN#Negative",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 1467,
+      "index": 10365,
+      "pred": [
+        "BATTERY#Positive",
+        "CAMERA#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 1474,
+      "index": 10372,
+      "pred": [
+        "BATTERY#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 1475,
+      "index": 10373,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "PRICE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1478,
+      "index": 10376,
+      "pred": [
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1479,
+      "index": 10377,
+      "pred": [
+        "PRICE#Positive",
+        "FEATURES#Positive",
+        "CAMERA#Positive",
+        "DESIGN#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1481,
+      "index": 10379,
+      "pred": [
+        "GENERAL#Positive",
+        "FEATURES#Negative",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 1488,
+      "index": 10386,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "BATTERY#Negative",
+        "STORAGE#Negative",
+        "PRICE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1490,
+      "index": 10388,
+      "pred": [
+        "GENERAL#Positive",
+        "SCREEN#Positive",
+        "FEATURES#Positive",
+        "CAMERA#Positive",
+        "BATTERY#Positive"
+      ]
+    },
+    {
+      "row": 1500,
+      "index": 10398,
+      "pred": [
+        "GENERAL#Neutral",
+        "DESIGN#Negative",
+        "BATTERY#Negative",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1506,
+      "index": 10404,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "PRICE#Positive",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 1511,
+      "index": 10409,
+      "pred": [
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 1515,
+      "index": 10413,
+      "pred": [
+        "BATTERY#Negative",
+        "PERFORMANCE#Negative",
+        "FEATURES#Negative",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 1523,
+      "index": 10421,
+      "pred": [
+        "GENERAL#Positive",
+        "PRICE#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 1524,
+      "index": 10422,
+      "pred": [
+        "DESIGN#Positive",
+        "CAMERA#Positive",
+        "FEATURES#Positive"
+      ]
+    },
+    {
+      "row": 1531,
+      "index": 10429,
+      "pred": [
+        "SCREEN#Negative",
+        "CAMERA#Negative",
+        "DESIGN#Positive"
+      ]
+    },
+    {
+      "row": 1536,
+      "index": 10434,
+      "pred": [
+        "BATTERY#Negative",
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 1545,
+      "index": 10443,
+      "pred": [
+        "GENERAL#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 1550,
+      "index": 10448,
+      "pred": [
+        "BATTERY#Neutral",
+        "SER&ACC#Positive",
+        "PERFORMANCE#Neutral",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 1554,
+      "index": 10452,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1569,
+      "index": 10467,
+      "pred": [
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1576,
+      "index": 10474,
+      "pred": [
+        "BATTERY#Negative",
+        "PERFORMANCE#Negative",
+        "GENERAL#Negative",
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 1584,
+      "index": 10482,
+      "pred": [
+        "BATTERY#Positive",
+        "SCREEN#Negative",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 1587,
+      "index": 10485,
+      "pred": [
+        "GENERAL#Positive",
+        "SCREEN#Negative"
+      ]
+    },
+    {
+      "row": 1589,
+      "index": 10487,
+      "pred": [
+        "BATTERY#Positive",
+        "CAMERA#Neutral",
+        "PERFORMANCE#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 1597,
+      "index": 10495,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 1606,
+      "index": 10504,
+      "pred": [
+        "PRICE#Negative",
+        "PERFORMANCE#Negative",
+        "CAMERA#Neutral"
+      ]
+    },
+    {
+      "row": 1616,
+      "index": 10514,
+      "pred": [
+        "GENERAL#Neutral"
+      ]
+    },
+    {
+      "row": 1617,
+      "index": 10515,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "SCREEN#Positive"
+      ]
+    },
+    {
+      "row": 1622,
+      "index": 10520,
+      "pred": [
+        "BATTERY#Positive",
+        "FEATURES#Positive",
+        "PERFORMANCE#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 1623,
+      "index": 10521,
+      "pred": [
+        "GENERAL#Positive",
+        "PRICE#Neutral",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 1628,
+      "index": 10526,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 1631,
+      "index": 10529,
+      "pred": [
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 1633,
+      "index": 10531,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1636,
+      "index": 10534,
+      "pred": [
+        "CAMERA#Positive",
+        "SCREEN#Positive",
+        "BATTERY#Positive",
+        "PRICE#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1644,
+      "index": 10542,
+      "pred": [
+        "FEATURES#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 1657,
+      "index": 10555,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1661,
+      "index": 10559,
+      "pred": [
+        "PRICE#Negative",
+        "BATTERY#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 1672,
+      "index": 10570,
+      "pred": [
+        "DESIGN#Positive",
+        "FEATURES#Positive",
+        "GENERAL#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 1676,
+      "index": 10574,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "FEATURES#Positive",
+        "CAMERA#Negative",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 1683,
+      "index": 10581,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "SER&ACC#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 1686,
+      "index": 10584,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1697,
+      "index": 10595,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1701,
+      "index": 10599,
+      "pred": [
+        "STORAGE#Negative",
+        "FEATURES#Negative",
+        "BATTERY#Negative",
+        "CAMERA#Positive",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 1703,
+      "index": 10601,
+      "pred": [
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 1709,
+      "index": 10607,
+      "pred": [
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1723,
+      "index": 10621,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1733,
+      "index": 10631,
+      "pred": [
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1739,
+      "index": 10637,
+      "pred": [
+        "BATTERY#Negative",
+        "CAMERA#Positive",
+        "FEATURES#Positive",
+        "STORAGE#Neutral"
+      ]
+    },
+    {
+      "row": 1752,
+      "index": 10650,
+      "pred": [
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 1761,
+      "index": 10659,
+      "pred": [
+        "GENERAL#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 1766,
+      "index": 10664,
+      "pred": [
+        "FEATURES#Negative",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 1775,
+      "index": 10673,
+      "pred": [
+        "CAMERA#Positive",
+        "BATTERY#Positive",
+        "SCREEN#Positive"
+      ]
+    },
+    {
+      "row": 1788,
+      "index": 10686,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "FEATURES#Negative"
+      ]
+    },
+    {
+      "row": 1802,
+      "index": 10700,
+      "pred": [
+        "DESIGN#Positive",
+        "FEATURES#Positive",
+        "BATTERY#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1805,
+      "index": 10703,
+      "pred": [
+        "GENERAL#Neutral",
+        "SCREEN#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 1813,
+      "index": 10711,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Negative",
+        "PERFORMANCE#Positive",
+        "FEATURES#Positive",
+        "PRICE#Neutral"
+      ]
+    },
+    {
+      "row": 1831,
+      "index": 10729,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "CAMERA#Positive",
+        "FEATURES#Positive",
+        "PERFORMANCE#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 1846,
+      "index": 10744,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "BATTERY#Neutral"
+      ]
+    },
+    {
+      "row": 1885,
+      "index": 10783,
+      "pred": [
+        "BATTERY#Positive",
+        "SCREEN#Positive",
+        "FEATURES#Negative",
+        "CAMERA#Positive"
+      ]
+    },
+    {
+      "row": 1887,
+      "index": 10785,
+      "pred": [
+        "DESIGN#Positive",
+        "GENERAL#Positive",
+        "CAMERA#Positive",
+        "PRICE#Neutral",
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 1888,
+      "index": 10786,
+      "pred": [
+        "PRICE#Positive",
+        "BATTERY#Positive",
+        "GENERAL#Positive",
+        "CAMERA#Negative"
+      ]
+    },
+    {
+      "row": 1894,
+      "index": 10792,
+      "pred": [
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "SER&ACC#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1905,
+      "index": 10803,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "SCREEN#Negative"
+      ]
+    },
+    {
+      "row": 1912,
+      "index": 10810,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Negative",
+        "FEATURES#Negative",
+        "SER&ACC#Neutral"
+      ]
+    },
+    {
+      "row": 1923,
+      "index": 10821,
+      "pred": [
+        "GENERAL#Positive",
+        "SCREEN#Positive",
+        "FEATURES#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "DESIGN#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 1931,
+      "index": 10829,
+      "pred": [
+        "PRICE#Negative",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 1935,
+      "index": 10833,
+      "pred": [
+        "PERFORMANCE#Negative",
+        "GENERAL#Negative",
+        "SCREEN#Negative"
+      ]
+    },
+    {
+      "row": 1965,
+      "index": 10863,
+      "pred": [
+        "PERFORMANCE#Neutral",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 1974,
+      "index": 10872,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "CAMERA#Neutral",
+        "PERFORMANCE#Positive",
+        "SCREEN#Positive"
+      ]
+    },
+    {
+      "row": 2014,
+      "index": 10912,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Neutral"
+      ]
+    },
+    {
+      "row": 2024,
+      "index": 10922,
+      "pred": [
+        "SER&ACC#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 2026,
+      "index": 10924,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "SER&ACC#Positive"
+      ]
+    },
+    {
+      "row": 2029,
+      "index": 10927,
+      "pred": [
+        "SCREEN#Positive",
+        "CAMERA#Positive",
+        "BATTERY#Positive",
+        "SER&ACC#Positive",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 2033,
+      "index": 10931,
+      "pred": [
+        "PRICE#Positive",
+        "FEATURES#Positive",
+        "PERFORMANCE#Positive",
+        "BATTERY#Positive",
+        "CAMERA#Neutral",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 2043,
+      "index": 10941,
+      "pred": [
+        "PRICE#Positive",
+        "GENERAL#Positive",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 2053,
+      "index": 10951,
+      "pred": [
+        "FEATURES#Negative",
+        "PERFORMANCE#Negative",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 2066,
+      "index": 10964,
+      "pred": [
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 2071,
+      "index": 10969,
+      "pred": [
+        "PRICE#Neutral",
+        "GENERAL#Positive"
+      ]
+    },
+    {
+      "row": 2072,
+      "index": 10970,
+      "pred": [
+        "SER&ACC#Positive",
+        "PERFORMANCE#Positive",
+        "DESIGN#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 2076,
+      "index": 10974,
+      "pred": [
+        "GENERAL#Positive",
+        "PERFORMANCE#Positive"
+      ]
+    },
+    {
+      "row": 2106,
+      "index": 11004,
+      "pred": [
+        "GENERAL#Negative",
+        "PERFORMANCE#Negative",
+        "SER&ACC#Negative"
+      ]
+    },
+    {
+      "row": 2114,
+      "index": 11012,
+      "pred": [
+        "BATTERY#Positive",
+        "FEATURES#Negative",
+        "PERFORMANCE#Negative"
+      ]
+    },
+    {
+      "row": 2122,
+      "index": 11020,
+      "pred": [
+        "PERFORMANCE#Positive",
+        "FEATURES#Positive",
+        "CAMERA#Negative",
+        "BATTERY#Positive",
+        "GENERAL#Negative"
+      ]
+    },
+    {
+      "row": 2128,
+      "index": 11026,
+      "pred": [
+        "GENERAL#Positive",
+        "CAMERA#Positive",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 2136,
+      "index": 11034,
+      "pred": [
+        "GENERAL#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 2139,
+      "index": 11037,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "FEATURES#Negative",
+        "CAMERA#Neutral"
+      ]
+    },
+    {
+      "row": 2150,
+      "index": 11048,
+      "pred": [
+        "GENERAL#Positive",
+        "BATTERY#Neutral",
+        "PERFORMANCE#Positive",
+        "CAMERA#Positive",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 2157,
+      "index": 11055,
+      "pred": [
+        "GENERAL#Negative",
+        "PERFORMANCE#Negative",
+        "CAMERA#Negative",
+        "BATTERY#Negative"
+      ]
+    },
+    {
+      "row": 2165,
+      "index": 11063,
+      "pred": [
+        "BATTERY#Positive",
+        "PERFORMANCE#Positive",
+        "SCREEN#Negative",
+        "CAMERA#Neutral",
+        "PRICE#Positive"
+      ]
+    },
+    {
+      "row": 2166,
+      "index": 11064,
+      "pred": [
+        "GENERAL#Positive",
+        "PRICE#Positive",
+        "BATTERY#Positive"
+      ]
+    },
+    {
+      "row": 2203,
+      "index": 11101,
+      "pred": [
+        "GENERAL#Positive",
+        "FEATURES#Negative"
+      ]
+    }
+  ]
+}
