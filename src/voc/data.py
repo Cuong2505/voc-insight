@@ -41,3 +41,14 @@ def prepare(raw_dir: Path = RAW_DIR) -> dict[str, int]:
         part.to_csv(raw_dir / f"{name}.csv", index=False, encoding="utf-8")
         sizes[name] = len(part)
     return sizes
+
+
+def load_split(name: str, raw_dir: Path = RAW_DIR) -> pd.DataFrame:
+    """Load one split with a parsed ``labels`` column (list of ``aspect#sentiment``)."""
+    from voc.preprocess import parse_labels
+
+    if name not in SPLITS:
+        raise ValueError(f"Unknown split {name!r}; expected one of {SPLITS}")
+    df = pd.read_csv(raw_dir / f"{name}.csv")
+    df["labels"] = df["label"].map(parse_labels)
+    return df

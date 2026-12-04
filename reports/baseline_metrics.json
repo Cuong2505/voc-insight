@@ -1,0 +1,515 @@
+{
+  "model": "tfidf_logreg",
+  "best_params": {
+    "C": 4.0,
+    "class_weight": "balanced",
+    "threshold": 0.4,
+    "dev_f1": 0.7001990918211762
+  },
+  "dev": {
+    "aspect_sentiment_macro_f1": 0.7001990918211762,
+    "aspect_detection_macro_f1": 0.8119193396766461,
+    "label_macro_f1": 0.49867546066626717,
+    "micro_f1": 0.7303158201135206
+  },
+  "test": {
+    "summary": {
+      "aspect_sentiment_macro_f1": 0.6845583701556717,
+      "aspect_detection_macro_f1": 0.7992335837822516,
+      "label_macro_f1": 0.5189432224940789,
+      "micro_f1": 0.7193296569505121
+    },
+    "per_aspect": {
+      "BATTERY": {
+        "detection": 0.9044334975369458,
+        "sentiment": 0.7517241379310344,
+        "support": 1014
+      },
+      "CAMERA": {
+        "detection": 0.8808545603944125,
+        "sentiment": 0.7181594083812654,
+        "support": 588
+      },
+      "DESIGN": {
+        "detection": 0.7770859277708593,
+        "sentiment": 0.6824408468244084,
+        "support": 398
+      },
+      "FEATURES": {
+        "detection": 0.782608695652174,
+        "sentiment": 0.6619078520441272,
+        "support": 711
+      },
+      "GENERAL": {
+        "detection": 0.8291182501708817,
+        "sentiment": 0.7703349282296651,
+        "support": 1381
+      },
+      "PERFORMANCE": {
+        "detection": 0.8383185125303153,
+        "sentiment": 0.7170573969280517,
+        "support": 1172
+      },
+      "PRICE": {
+        "detection": 0.8473684210526315,
+        "sentiment": 0.7052631578947368,
+        "support": 569
+      },
+      "SCREEN": {
+        "detection": 0.7189097103918228,
+        "sentiment": 0.626916524701874,
+        "support": 269
+      },
+      "SER&ACC": {
+        "detection": 0.7886382623224728,
+        "sentiment": 0.7117794486215538,
+        "support": 593
+      },
+      "STORAGE": {
+        "detection": 0.625,
+        "sentiment": 0.5,
+        "support": 27
+      }
+    }
+  },
+  "latency_ms_per_comment": {
+    "single": 9.303928666668071,
+    "batch": 1.1858122302164833
+  },
+  "train_seconds": 30.786241400001018,
+  "hardware": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel (CPU)",
+  "grid": [
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "threshold": 0.15,
+      "dev_f1": 0.6248273311551242
+    },
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "threshold": 0.2,
+      "dev_f1": 0.6417016161535788
+    },
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "threshold": 0.25,
+      "dev_f1": 0.6448993998466227
+    },
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "threshold": 0.3,
+      "dev_f1": 0.6412636681545287
+    },
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "threshold": 0.35,
+      "dev_f1": 0.6284741466235457
+    },
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "threshold": 0.4,
+      "dev_f1": 0.5969072664910469
+    },
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "threshold": 0.45,
+      "dev_f1": 0.5781652353099855
+    },
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "threshold": 0.5,
+      "dev_f1": 0.5504131723321769
+    },
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "threshold": 0.55,
+      "dev_f1": 0.5215900587786753
+    },
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "threshold": 0.6,
+      "dev_f1": 0.49713694153129195
+    },
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "threshold": 0.65,
+      "dev_f1": 0.46197980776179826
+    },
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "threshold": 0.7,
+      "dev_f1": 0.4183692343766888
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.15,
+      "dev_f1": 0.49317761514354047
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.2,
+      "dev_f1": 0.5506969990954877
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.25,
+      "dev_f1": 0.5985132486923865
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.3,
+      "dev_f1": 0.6324715823320002
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.35,
+      "dev_f1": 0.6707357306899128
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.4,
+      "dev_f1": 0.6779898199231853
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.45,
+      "dev_f1": 0.68846130463938
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.5,
+      "dev_f1": 0.6880194982299748
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.55,
+      "dev_f1": 0.6897095492997716
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.6,
+      "dev_f1": 0.6809798542631025
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.65,
+      "dev_f1": 0.6563677222607637
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.7,
+      "dev_f1": 0.6380851194756862
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "threshold": 0.15,
+      "dev_f1": 0.6620244169980536
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "threshold": 0.2,
+      "dev_f1": 0.6739424833523929
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "threshold": 0.25,
+      "dev_f1": 0.6726430170215107
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "threshold": 0.3,
+      "dev_f1": 0.668677174455087
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "threshold": 0.35,
+      "dev_f1": 0.6623317688065338
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "threshold": 0.4,
+      "dev_f1": 0.6495127432278783
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "threshold": 0.45,
+      "dev_f1": 0.6370270438080262
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "threshold": 0.5,
+      "dev_f1": 0.6204249946963242
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "threshold": 0.55,
+      "dev_f1": 0.5869862570078225
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "threshold": 0.6,
+      "dev_f1": 0.5682720321689976
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "threshold": 0.65,
+      "dev_f1": 0.5449926567671419
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "threshold": 0.7,
+      "dev_f1": 0.5190596776787447
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "threshold": 0.15,
+      "dev_f1": 0.6004488118330766
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "threshold": 0.2,
+      "dev_f1": 0.6372836948992285
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "threshold": 0.25,
+      "dev_f1": 0.6695937025277641
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "threshold": 0.3,
+      "dev_f1": 0.6778348641903531
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "threshold": 0.35,
+      "dev_f1": 0.6906215452627913
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "threshold": 0.4,
+      "dev_f1": 0.7001990918211762
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "threshold": 0.45,
+      "dev_f1": 0.6897237513003882
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "threshold": 0.5,
+      "dev_f1": 0.6931681786203103
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "threshold": 0.55,
+      "dev_f1": 0.6828113040494579
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "threshold": 0.6,
+      "dev_f1": 0.6771175624991863
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "threshold": 0.65,
+      "dev_f1": 0.6679600484273627
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "threshold": 0.7,
+      "dev_f1": 0.6469538127633524
+    },
+    {
+      "C": 10.0,
+      "class_weight": null,
+      "threshold": 0.15,
+      "dev_f1": 0.6645883360000072
+    },
+    {
+      "C": 10.0,
+      "class_weight": null,
+      "threshold": 0.2,
+      "dev_f1": 0.6685539614037639
+    },
+    {
+      "C": 10.0,
+      "class_weight": null,
+      "threshold": 0.25,
+      "dev_f1": 0.6710736467466382
+    },
+    {
+      "C": 10.0,
+      "class_weight": null,
+      "threshold": 0.3,
+      "dev_f1": 0.6692724051937974
+    },
+    {
+      "C": 10.0,
+      "class_weight": null,
+      "threshold": 0.35,
+      "dev_f1": 0.6596924601265938
+    },
+    {
+      "C": 10.0,
+      "class_weight": null,
+      "threshold": 0.4,
+      "dev_f1": 0.6539661988597628
+    },
+    {
+      "C": 10.0,
+      "class_weight": null,
+      "threshold": 0.45,
+      "dev_f1": 0.6433787638147365
+    },
+    {
+      "C": 10.0,
+      "class_weight": null,
+      "threshold": 0.5,
+      "dev_f1": 0.6312960433860636
+    },
+    {
+      "C": 10.0,
+      "class_weight": null,
+      "threshold": 0.55,
+      "dev_f1": 0.6167099752884188
+    },
+    {
+      "C": 10.0,
+      "class_weight": null,
+      "threshold": 0.6,
+      "dev_f1": 0.6026271363715933
+    },
+    {
+      "C": 10.0,
+      "class_weight": null,
+      "threshold": 0.65,
+      "dev_f1": 0.5803390144178222
+    },
+    {
+      "C": 10.0,
+      "class_weight": null,
+      "threshold": 0.7,
+      "dev_f1": 0.5614103951380938
+    },
+    {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "threshold": 0.15,
+      "dev_f1": 0.6386181111004126
+    },
+    {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "threshold": 0.2,
+      "dev_f1": 0.666532089123667
+    },
+    {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "threshold": 0.25,
+      "dev_f1": 0.6808212394536459
+    },
+    {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "threshold": 0.3,
+      "dev_f1": 0.6863963785186016
+    },
+    {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "threshold": 0.35,
+      "dev_f1": 0.6865441344785402
+    },
+    {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "threshold": 0.4,
+      "dev_f1": 0.6838624250858361
+    },
+    {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "threshold": 0.45,
+      "dev_f1": 0.6913707100831807
+    },
+    {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "threshold": 0.5,
+      "dev_f1": 0.6842419999256609
+    },
+    {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "threshold": 0.55,
+      "dev_f1": 0.6792442505176159
+    },
+    {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "threshold": 0.6,
+      "dev_f1": 0.6730662929165895
+    },
+    {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "threshold": 0.65,
+      "dev_f1": 0.6620857166195847
+    },
+    {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "threshold": 0.7,
+      "dev_f1": 0.6433069264989861
+    }
+  ]
+}
