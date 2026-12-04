@@ -6,8 +6,8 @@ private/
 .env
 
 # Data and model weights
-data/
-models/
+/data/
+/models/
 *.bin
 *.safetensors
 *.onnx
