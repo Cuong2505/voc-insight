@@ -26,6 +26,21 @@ GEMINI_PRICES = {
 GEMINI_MODELS = [m for m in GEMINI_PRICES if (REPORTS / f"gemini_{m}.json").exists()]
 
 
+DECISION = """- **Accuracy:** on the same 300 comments PhoBERT scores {pho:.3f} aspect+sentiment macro-F1 vs {gem:.3f} for Gemini
+  zero-shot and {base:.3f} for TF-IDF + LR; on the full test set it beats the baseline by {gain:.1f} points.
+- **Speed:** ~31 ms per comment on a laptop CPU (no GPU needed to serve) vs ~450 ms per comment for Gemini even
+  when 10 comments share one request.
+- **Cost and control:** no per-call fee, works offline, and customer comments never leave the company's servers.
+  Gemini would cost about ${cost:.2f} per 10,000 comments at today's list price, and is exposed to price
+  changes and outages (seen on 2026-12-05).
+- **Where the LLM still helps:** no training data needed and new aspects can be added by editing the prompt;
+  that makes it a good tool for the weekly written report (one call per week, not per comment) and for
+  labelling new data.
+- **Trade-off accepted:** the 538 MB fp32 ONNX model is served rather than the int8 one (half the size), because
+  int8 cost ~2.5 F1 points on test (see `reports/onnx.md`).
+"""
+
+
 def load(name: str) -> dict:
     return json.loads((REPORTS / name).read_text(encoding="utf-8"))
 
@@ -52,15 +67,18 @@ def main() -> None:
                   "retries": g["retries"], "price": price}
     full_rows = {"TF-IDF + LR": base["test"]["summary"], "PhoBERT fine-tuned": pho["test"]["summary"]}
 
-    int8 = onnx["onnx"]["ONNX int8 (dynamic quantization)"]
+    fp32 = onnx["onnx"]["ONNX fp32"]
+    int8 = next(v for k, v in onnx["onnx"].items() if k.startswith("ONNX int8"))
     lat = pho["latency_ms_per_comment"]
     speed = [
         ("TF-IDF + LR", "CPU, one per call", f"{base['latency_ms_per_comment']['single']:.1f}",
          f"{base['latency_ms_per_comment']['batch'] * 10:.0f} s CPU", "$0 (no API fee)"),
         ("PhoBERT (PyTorch, GPU)", f"{pho['gpu']}, one per call", f"{lat['gpu_single']:.1f}",
          f"{lat['gpu_batch'] * 10:.0f} s GPU", "$0 (no API fee)"),
-        ("PhoBERT (ONNX int8, deployed)", "CPU, one per call", f"{int8['cpu_single_ms_per_comment']:.1f}",
-         f"{int8['cpu_batch_ms_per_comment'] * 10 / 60:.1f} min CPU", "$0 (no API fee)"),
+        ("PhoBERT (ONNX fp32, deployed)", "CPU, one per call", f"{fp32['cpu_single_ms_per_comment']:.1f}",
+         f"{fp32['cpu_batch_ms_per_comment'] * 10:.0f} s CPU", "$0 (no API fee)"),
+        ("PhoBERT (ONNX int8, fallback)", "CPU, one per call", f"{int8['cpu_single_ms_per_comment']:.1f}",
+         f"{int8['cpu_batch_ms_per_comment'] * 10:.0f} s CPU", "$0 (no API fee)"),
     ]
     for m, g in gem.items():
         note = f" ({g['price']['note']})" if g["price"]["note"] else ""
@@ -106,7 +124,21 @@ and on the full test set.
 Gemini cost = measured tokens per comment × list price (USD / 1M tokens, Standard tier, checked 2026-12-05:
 """ + "; ".join(f"{m}: input ${p['input']}, output ${p['output']}" for m, p in GEMINI_PRICES.items() if m in gem) + """;
 thinking tokens are billed as output). Local models have no per-call fee; their cost is the machine they run on.
-"""
+
+A second LLM, `gemini-3.8-flash`, was also tried on the same sample on 2026-12-05, but the API returned
+`503 UNAVAILABLE` ("high demand") for most requests (only 4 of 30 batches completed after ~1 hour of retries),
+so it is not reported. The 4 completed batches are kept in `reports/llm_cache/` and the run can be resumed with
+`python scripts/run_llm.py --model gemini-3.8-flash`.
+
+## Decision: deploy fine-tuned PhoBERT
+
+""" + DECISION.format(
+        pho=sample_rows["PhoBERT fine-tuned"]["aspect_sentiment_macro_f1"],
+        gem=sample_rows[f"Gemini zero-shot ({GEMINI_MODELS[0]})"]["aspect_sentiment_macro_f1"],
+        base=sample_rows["TF-IDF + LR"]["aspect_sentiment_macro_f1"],
+        gain=100 * (full_rows["PhoBERT fine-tuned"]["aspect_sentiment_macro_f1"]
+                    - full_rows["TF-IDF + LR"]["aspect_sentiment_macro_f1"]),
+        cost=gem[GEMINI_MODELS[0]]["cost_10k_usd"])
     (REPORTS / "comparison.md").write_text(md, encoding="utf-8")
     print(md)
 

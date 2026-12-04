@@ -1,0 +1,55 @@
+{
+  "sample_300": {
+    "TF-IDF + LR": {
+      "aspect_sentiment_macro_f1": 0.7439604275960183,
+      "aspect_detection_macro_f1": 0.8443824098716102,
+      "label_macro_f1": 0.6229522901753961,
+      "micro_f1": 0.7346295323173936
+    },
+    "PhoBERT fine-tuned": {
+      "aspect_sentiment_macro_f1": 0.8104150914724413,
+      "aspect_detection_macro_f1": 0.8898859060927012,
+      "label_macro_f1": 0.7285647542042057,
+      "micro_f1": 0.8539799683711122
+    },
+    "Gemini zero-shot (gemini-3.5-flash-lite)": {
+      "aspect_sentiment_macro_f1": 0.7430191670287896,
+      "aspect_detection_macro_f1": 0.8294653905162914,
+      "label_macro_f1": 0.6000060022220828,
+      "micro_f1": 0.7870967741935484
+    }
+  },
+  "full_test": {
+    "TF-IDF + LR": {
+      "aspect_sentiment_macro_f1": 0.6845583701556717,
+      "aspect_detection_macro_f1": 0.7992335837822516,
+      "label_macro_f1": 0.5189432224940789,
+      "micro_f1": 0.7193296569505121
+    },
+    "PhoBERT fine-tuned": {
+      "aspect_sentiment_macro_f1": 0.8148759854103919,
+      "aspect_detection_macro_f1": 0.8958907271531998,
+      "label_macro_f1": 0.688978410678948,
+      "micro_f1": 0.8480818414322251
+    }
+  },
+  "gemini": {
+    "gemini-3.5-flash-lite": {
+      "cost_10k_usd": 2.0214733333333332,
+      "ms_per_comment": 447.9808836666537,
+      "s_per_request": 4.479808836666537,
+      "tokens": {
+        "input": 30389,
+        "output_incl_thinking": 20611,
+        "input_per_comment": 101.29666666666667,
+        "output_per_comment": 68.70333333333333
+      },
+      "retries": 5,
+      "price": {
+        "input": 0.3,
+        "output": 2.5,
+        "note": ""
+      }
+    }
+  }
+}
