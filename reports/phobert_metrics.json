@@ -1,0 +1,165 @@
+{
+  "model": "vinai/phobert-base-v2",
+  "args": {
+    "epochs": 10,
+    "batch_size": 16,
+    "lr": 3e-05,
+    "head_lr": 0.001,
+    "max_length": 160,
+    "grad_checkpointing": false
+  },
+  "best_epoch": {
+    "epoch": 10,
+    "train_loss": 0.019342039621105207,
+    "dev_f1": 0.8166696298100924,
+    "threshold": 0.4,
+    "seconds": 125.79939989999912
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6197077318692985,
+      "dev_f1": 0.6613224105242035,
+      "threshold": 0.4,
+      "seconds": 128.50455499999953
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.27897793562896694,
+      "dev_f1": 0.760425158776386,
+      "threshold": 0.1,
+      "seconds": 108.69297030000234
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.17366868352066298,
+      "dev_f1": 0.7966999733171501,
+      "threshold": 0.1,
+      "seconds": 108.5386537000013
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.10333661054304807,
+      "dev_f1": 0.797413357326765,
+      "threshold": 0.25,
+      "seconds": 107.54017860000022
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.05567836341889029,
+      "dev_f1": 0.8133794784953249,
+      "threshold": 0.5,
+      "seconds": 109.1859194000026
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.02796031078029469,
+      "dev_f1": 0.8069757656411778,
+      "threshold": 0.4,
+      "seconds": 106.51119349999863
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0457613811082516,
+      "dev_f1": 0.8154478668089201,
+      "threshold": 0.6,
+      "seconds": 125.19722339999862
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.009771192949092997,
+      "dev_f1": 0.8034216937127173,
+      "threshold": 0.1,
+      "seconds": 106.24894200000199
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.025030937977613642,
+      "dev_f1": 0.812169369410267,
+      "threshold": 0.45,
+      "seconds": 125.05394760000127
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.019342039621105207,
+      "dev_f1": 0.8166696298100924,
+      "threshold": 0.4,
+      "seconds": 125.79939989999912
+    }
+  ],
+  "dev": {
+    "aspect_sentiment_macro_f1": 0.8166696298100924,
+    "aspect_detection_macro_f1": 0.8953979627779163,
+    "label_macro_f1": 0.6544684526286065,
+    "micro_f1": 0.8400890868596882
+  },
+  "test": {
+    "summary": {
+      "aspect_sentiment_macro_f1": 0.8148759854103919,
+      "aspect_detection_macro_f1": 0.8958907271531998,
+      "label_macro_f1": 0.688978410678948,
+      "micro_f1": 0.8480818414322251
+    },
+    "per_aspect": {
+      "BATTERY": {
+        "detection": 0.9699029126213592,
+        "sentiment": 0.8815533980582524,
+        "support": 1014
+      },
+      "CAMERA": {
+        "detection": 0.9588581024349286,
+        "sentiment": 0.8832913518052057,
+        "support": 588
+      },
+      "DESIGN": {
+        "detection": 0.9031446540880503,
+        "sentiment": 0.8477987421383648,
+        "support": 398
+      },
+      "FEATURES": {
+        "detection": 0.8933241569167241,
+        "sentiment": 0.8231245698554714,
+        "support": 711
+      },
+      "GENERAL": {
+        "detection": 0.9130897481376374,
+        "sentiment": 0.8818730046115644,
+        "support": 1381
+      },
+      "PERFORMANCE": {
+        "detection": 0.9187368421052632,
+        "sentiment": 0.8362105263157895,
+        "support": 1172
+      },
+      "PRICE": {
+        "detection": 0.9246401354784082,
+        "sentiment": 0.7925486875529213,
+        "support": 569
+      },
+      "SCREEN": {
+        "detection": 0.856637168141593,
+        "sentiment": 0.7929203539823009,
+        "support": 269
+      },
+      "SER&ACC": {
+        "detection": 0.8619528619528619,
+        "sentiment": 0.8232323232323232,
+        "support": 593
+      },
+      "STORAGE": {
+        "detection": 0.7586206896551724,
+        "sentiment": 0.5862068965517241,
+        "support": 27
+      }
+    }
+  },
+  "latency_ms_per_comment": {
+    "gpu_single": 17.00972699999208,
+    "gpu_batch": 9.779755350718064,
+    "cpu_single": 53.825541000005614,
+    "cpu_batch": 76.25761839999905
+  },
+  "train_seconds": 1282.8898996000025,
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel"
+}

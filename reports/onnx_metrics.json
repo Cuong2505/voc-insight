@@ -1,0 +1,63 @@
+{
+  "metrics": {
+    "PyTorch fp32 (reference)": {
+      "aspect_sentiment_macro_f1": 0.8148759854103919,
+      "aspect_detection_macro_f1": 0.8958907271531998,
+      "label_macro_f1": 0.688978410678948,
+      "micro_f1": 0.8480818414322251
+    },
+    "ONNX fp32": {
+      "aspect_sentiment_macro_f1": 0.8148759854103919,
+      "aspect_detection_macro_f1": 0.8958907271531998,
+      "label_macro_f1": 0.688978410678948,
+      "micro_f1": 0.8480818414322251
+    },
+    "ONNX int8 (MatMul only, per-channel, reduce_range)": {
+      "aspect_sentiment_macro_f1": 0.7894021609930693,
+      "aspect_detection_macro_f1": 0.8808858310292422,
+      "label_macro_f1": 0.656480865551538,
+      "micro_f1": 0.8249125678993973
+    }
+  },
+  "onnx": {
+    "ONNX fp32": {
+      "file": "model.onnx",
+      "size_mb": 538.019915,
+      "cpu_batch_ms_per_comment": 30.138654991006014,
+      "cpu_single_ms_per_comment": 30.889713500000653,
+      "pred_agreement_vs_torch": 1.0
+    },
+    "ONNX int8 (MatMul only, per-channel, reduce_range)": {
+      "file": "model.int8.onnx",
+      "size_mb": 283.74192,
+      "cpu_batch_ms_per_comment": 13.231398651078706,
+      "cpu_single_ms_per_comment": 15.717993999987812,
+      "pred_agreement_vs_torch": 0.6663669064748201
+    }
+  },
+  "dev_fp32_f1": 0.8166696298100924,
+  "quantization_variants_dev": {
+    "all ops, per-tensor (ORT default)": {
+      "file": "tmp_q0.onnx",
+      "dev_f1": 0.7407662048776406,
+      "size_mb": 135.273043
+    },
+    "all ops, per-channel, reduce_range": {
+      "file": "tmp_q1.onnx",
+      "dev_f1": 0.7948076853589868,
+      "size_mb": 135.688324
+    },
+    "MatMul only, per-tensor": {
+      "file": "tmp_q2.onnx",
+      "dev_f1": 0.7303702544486559,
+      "size_mb": 283.326639
+    },
+    "MatMul only, per-channel, reduce_range": {
+      "file": "tmp_q3.onnx",
+      "dev_f1": 0.8046489419916737,
+      "size_mb": 283.74192
+    }
+  },
+  "chosen": "MatMul only, per-channel, reduce_range",
+  "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel"
+}

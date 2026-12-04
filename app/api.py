@@ -59,7 +59,7 @@ class AnalyzeResponse(BaseModel):
     results: list[CommentOut]
 
 
-def create_app(analyzer: Analyzer | None = None, model_name: str = "phobert-base-v2 (ONNX int8)",
+def create_app(analyzer: Analyzer | None = None, model_name: str = "phobert-base-v2 fine-tuned (ONNX)",
                db_path: str | None = None) -> FastAPI:
     """Build the app; ``analyzer`` is injectable for tests, otherwise the ONNX model is loaded at startup."""
 

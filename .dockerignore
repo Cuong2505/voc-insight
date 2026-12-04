@@ -10,7 +10,7 @@ tests
 data
 models/phobert
 models/baseline.joblib
-models/phobert-onnx/model.onnx
+models/phobert-onnx/model.int8.onnx
 reports/llm_cache
 **/__pycache__
 .pytest_cache

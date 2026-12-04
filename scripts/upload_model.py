@@ -1,4 +1,4 @@
-"""Upload the deployable model (ONNX int8 + tokenizer) to a Hugging Face model repo for the online demo.
+"""Upload the deployable model (ONNX fp32 + int8 + tokenizer) to a Hugging Face model repo for the online demo.
 
 One-time setup (by the repo owner):  hf auth login   (token with write access)
 Usage:  python scripts/upload_model.py <hf-username>/voc-insight-phobert
@@ -13,7 +13,7 @@ from pathlib import Path
 from huggingface_hub import HfApi
 
 SRC = Path("models/phobert-onnx")
-FILES = ["model.int8.onnx", "voc_config.json", "tokenizer_config.json", "vocab.txt", "bpe.codes",
+FILES = ["model.onnx", "model.int8.onnx", "voc_config.json", "tokenizer_config.json", "vocab.txt", "bpe.codes",
          "special_tokens_map.json", "added_tokens.json", "tokenizer.json"]
 
 CARD = """---
@@ -22,10 +22,10 @@ language: vi
 base_model: vinai/phobert-base-v2
 tags: [aspect-based-sentiment-analysis, onnx, vietnamese]
 ---
-# VoC Insight – PhoBERT ABSA (ONNX int8)
+# VoC Insight – PhoBERT ABSA (ONNX)
 
-`vinai/phobert-base-v2` fine-tuned on UIT-ViSFD (10 aspects × 3 sentiments), exported to ONNX and
-dynamically quantized to int8. Input must be word-segmented with pyvi (see `voc.preprocess.segment`).
+`vinai/phobert-base-v2` fine-tuned on UIT-ViSFD (10 aspects × 3 sentiments), exported to ONNX
+(`model.onnx`, fp32) plus a dynamically quantized int8 copy (`model.int8.onnx`). Input must be word-segmented with pyvi (see `voc.preprocess.segment`).
 Code, metrics and license notes: the VoC Insight GitHub repository.
 UIT-ViSFD is for research use only (Phan et al., 2021, arXiv:2105.15079).
 """

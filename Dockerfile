@@ -18,7 +18,7 @@ RUN pip install --no-deps .
 
 COPY app ./app
 COPY reports/dataset_predictions.csv.gz reports/dataset_predictions.csv.gz
-# Only the int8 model + tokenizer are copied (see .dockerignore).
+# fp32 ONNX model + tokenizer (the int8 variant is excluded in .dockerignore).
 COPY models/phobert-onnx ./models/phobert-onnx
 
 EXPOSE 8000 8501

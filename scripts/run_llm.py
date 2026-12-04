@@ -35,6 +35,7 @@ def main() -> None:
     ap.add_argument("--model", default="gemini-3.5-flash-lite")
     ap.add_argument("--batch-size", type=int, default=10)
     ap.add_argument("--min-interval", type=float, default=4.0, help="seconds between API calls (rate limit)")
+    ap.add_argument("--max-retries", type=int, default=4)
     args = ap.parse_args()
 
     test = load_split("test")
@@ -42,7 +43,8 @@ def main() -> None:
     sample = test.iloc[ids]
     texts = sample["comment"].tolist()
 
-    llm = GeminiABSA(args.model, batch_size=args.batch_size, min_interval=args.min_interval)
+    llm = GeminiABSA(args.model, batch_size=args.batch_size, min_interval=args.min_interval,
+                     max_retries=args.max_retries)
     labels, records = llm.predict_labels(texts)
 
     y_true = to_multi_hot(sample["labels"])

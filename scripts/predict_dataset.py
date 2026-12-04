@@ -1,4 +1,4 @@
-"""Run the deployed model (ONNX int8) over all UIT-ViSFD comments -> reports/dataset_predictions.csv.gz."""
+"""Run the deployed model (PhoBERT ONNX) over all UIT-ViSFD comments -> reports/dataset_predictions.csv.gz."""
 
 from __future__ import annotations
 

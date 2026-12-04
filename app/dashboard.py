@@ -23,7 +23,7 @@ from voc.analytics import aspect_sentiment_counts, negative_share, spike_alerts,
 from voc.preprocess import ASPECTS  # noqa: E402
 
 DB_PATH = Path(os.environ.get("VOC_DB", "data/voc.db"))
-MODEL_FILES = ["model.int8.onnx", "voc_config.json", "tokenizer_config.json", "vocab.txt", "bpe.codes",
+MODEL_FILES = ["voc_config.json", "tokenizer_config.json", "vocab.txt", "bpe.codes",
                "special_tokens_map.json", "added_tokens.json", "tokenizer.json"]
 COLORS = {"Positive": "#2a9d8f", "Negative": "#e76f51", "Neutral": "#adb5bd"}
 ASPECT_VI = {
@@ -47,15 +47,17 @@ def _secret(name: str) -> str | None:
 def load_model():
     from voc.serving import OnnxABSA
 
+    from voc.serving import ONNX_FILE
+
     local = Path(os.environ.get("VOC_MODEL_DIR", "models/phobert-onnx"))
-    if (local / "model.int8.onnx").exists():
+    if (local / ONNX_FILE).exists():
         return OnnxABSA(local)
     repo = _secret("VOC_MODEL_REPO")
     if not repo:
         return None
     from huggingface_hub import snapshot_download
 
-    path = snapshot_download(repo, allow_patterns=MODEL_FILES, token=_secret("HF_TOKEN"))
+    path = snapshot_download(repo, allow_patterns=[*MODEL_FILES, ONNX_FILE], token=_secret("HF_TOKEN"))
     return OnnxABSA(path)
 
 
@@ -84,7 +86,7 @@ def chips(preds) -> str:
 
 st.title("📱 VoC Insight")
 st.caption("Phân tích cảm xúc theo khía cạnh cho bình luận tiếng Việt về điện thoại · "
-           "PhoBERT fine-tuned (ONNX int8) · dữ liệu UIT-ViSFD (11.122 bình luận)")
+           "PhoBERT fine-tuned (ONNX Runtime) · dữ liệu UIT-ViSFD (11.122 bình luận)")
 
 tab_try, tab_overview, tab_trend, tab_neg = st.tabs(
     ["🔍 Thử một bình luận", "📊 Tổng quan", "📈 Xu hướng & cảnh báo", "⚠️ Bình luận tiêu cực"])

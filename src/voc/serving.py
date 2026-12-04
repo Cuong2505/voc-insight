@@ -1,4 +1,7 @@
-"""Lightweight inference for the API and dashboard: PhoBERT exported to ONNX (int8), no torch needed.
+"""Lightweight inference for the API and dashboard: PhoBERT exported to ONNX, no torch needed.
+
+The fp32 graph is the default (same accuracy as PyTorch); set VOC_ONNX_FILE=model.int8.onnx for the
+smaller int8 graph (about half the size and latency, ~2.5 F1 points lower on test, see reports/onnx.md).
 
 The exported graph takes ``input_ids`` / ``attention_mask`` and returns logits (batch, 10, 4);
 preprocessing (normalization + pyvi segmentation) is the same function used in training.
@@ -18,7 +21,7 @@ from voc.metrics import decode
 from voc.preprocess import ASPECTS, LABELS, SENTIMENTS, segment
 
 DEFAULT_MODEL_DIR = Path(os.environ.get("VOC_MODEL_DIR", "models/phobert-onnx"))
-ONNX_FILE = "model.int8.onnx"
+ONNX_FILE = os.environ.get("VOC_ONNX_FILE", "model.onnx")
 
 
 def _softmax(x: np.ndarray) -> np.ndarray:
@@ -52,15 +55,18 @@ class OnnxABSA:
         self.session = ort.InferenceSession(str(d / onnx_file), opts, providers=["CPUExecutionProvider"])
 
     def predict_proba_segmented(self, segmented: Sequence[str], batch_size: int = 32) -> np.ndarray:
-        out = []
-        for i in range(0, len(segmented), batch_size):
-            enc = self.tokenizer(list(segmented[i : i + batch_size]), padding=True, truncation=True,
+        """(n, 30) probabilities; comments are batched by length to minimise padding."""
+        out = np.zeros((len(segmented), len(LABELS)), dtype=np.float32)
+        order = np.argsort([len(s) for s in segmented], kind="stable")
+        for i in range(0, len(order), batch_size):
+            idx = order[i : i + batch_size]
+            enc = self.tokenizer([segmented[j] for j in idx], padding=True, truncation=True,
                                  max_length=self.max_length, return_tensors="np")
             logits = self.session.run(None, {"input_ids": enc["input_ids"].astype(np.int64),
                                              "attention_mask": enc["attention_mask"].astype(np.int64)})[0]
             p = _softmax(logits)[..., 1:]
-            out.append(p.reshape(p.shape[0], -1))
-        return np.concatenate(out) if out else np.zeros((0, len(LABELS)), dtype=np.float32)
+            out[idx] = p.reshape(p.shape[0], -1)
+        return out
 
     def predict_proba(self, texts: Sequence[str]) -> np.ndarray:
         return self.predict_proba_segmented([segment(t) for t in texts])
