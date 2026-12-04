@@ -17,6 +17,7 @@ private/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.pytest_tmp/
 .ipynb_checkpoints/
 *.egg-info/
 .cache/
