@@ -1,0 +1,7 @@
+# Docker image: dashboard runtime + FastAPI service.
+-r app/requirements.txt
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.7
+# fastapi 0.165 telemetry breaks with opentelemetry-api 1.46 (get_logger signature change)
+opentelemetry-api>=1.44,<1.46

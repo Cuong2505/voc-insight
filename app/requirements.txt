@@ -1,0 +1,11 @@
+# Runtime dependencies of the Streamlit dashboard (also used by Streamlit Community Cloud).
+# Inference runs on ONNX Runtime, so PyTorch is not needed here.
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+pyvi>=0.1.1
+transformers>=4.46
+onnxruntime>=1.20
+huggingface_hub>=0.30
+streamlit>=1.40
+plotly>=5.24
