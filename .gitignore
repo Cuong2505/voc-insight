@@ -1,0 +1,22 @@
+# Private / local-only (see CLAUDE.md)
+CLAUDE.md
+CLAUDE.local.md
+private/
+.claude/
+.env
+
+# Data and model weights
+data/
+models/
+*.bin
+*.safetensors
+*.onnx
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.cache/
