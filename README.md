@@ -8,6 +8,8 @@ positive, negative or neutral. Results feed a dashboard with trends and complain
 
 **Live demo:** <https://voc-insight-vn.streamlit.app> · **Model:** [`aaaafaf/voc-insight-phobert`](https://huggingface.co/aaaafaf/voc-insight-phobert) (ONNX) · **Demo video:** <https://youtu.be/91spqvtw23Q>
 
+If the demo is asleep, click the wake-up button and wait a moment.
+
 ![Dashboard demo: analyse a comment, then the overview, trends and alert tabs](reports/figures/demo.gif)
 
 ## The problem

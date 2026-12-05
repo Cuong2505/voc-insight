@@ -1,16 +1,11 @@
-.git
-.venv
-.claude
-.env
-private
-CLAUDE.md
-CLAUDE.local.md
-notebooks
-tests
-data
-models/phobert
-models/baseline.joblib
+# Whitelist: send only what the image needs to the build context.
+*
+!requirements-serve.txt
+!app/
+!src/
+!pyproject.toml
+!README.md
+!reports/dataset_predictions.csv.gz
+!models/phobert-onnx/
 models/phobert-onnx/model.int8.onnx
-reports/llm_cache
 **/__pycache__
-.pytest_cache
