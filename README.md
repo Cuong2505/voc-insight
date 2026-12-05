@@ -6,7 +6,7 @@ Aspect-based sentiment analysis (ABSA) for Vietnamese phone reviews: for every c
 10 aspects (battery, camera, performance, service…) it talks about and whether the opinion on each aspect is
 positive, negative or neutral. Results feed a dashboard with trends and complaint-spike alerts.
 
-**Live demo:** <https://voc-insight-vn.streamlit.app> · **Model:** [`aaaafaf/voc-insight-phobert`](https://huggingface.co/aaaafaf/voc-insight-phobert) (ONNX) · **Demo video:** _coming soon_
+**Live demo:** <https://voc-insight-vn.streamlit.app> · **Model:** [`aaaafaf/voc-insight-phobert`](https://huggingface.co/aaaafaf/voc-insight-phobert) (ONNX) · **Demo video:** <https://youtu.be/91spqvtw23Q>
 
 ![Dashboard demo: analyse a comment, then the overview, trends and alert tabs](reports/figures/demo.gif)
 
