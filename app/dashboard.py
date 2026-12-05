@@ -140,15 +140,18 @@ with tab_overview:
     if len(tab):
         long = tab.reset_index().melt(id_vars="aspect", var_name="sentiment", value_name="count")
         long["Khía cạnh"] = long["aspect"].map(ASPECT_VI)
+        long["Cảm xúc"] = long["sentiment"].map(SENT_VI)
         order = tab.sum(axis=1).sort_values(ascending=True).index.map(ASPECT_VI).tolist()
-        fig = px.bar(long, y="Khía cạnh", x="count", color="sentiment", orientation="h",
-                     color_discrete_map=COLORS, category_orders={"Khía cạnh": order[::-1]},
-                     labels={"count": "Số lượt nhắc", "sentiment": "Cảm xúc"},
+        fig = px.bar(long, y="Khía cạnh", x="count", color="Cảm xúc", orientation="h",
+                     color_discrete_map={SENT_VI[s]: c for s, c in COLORS.items()},
+                     category_orders={"Khía cạnh": order[::-1]}, labels={"count": "Số lượt nhắc"},
                      title="Khía cạnh × cảm xúc")
         st.plotly_chart(fig, width="stretch")
         share = (tab.T / tab.sum(axis=1).clip(lower=1)).T
         share.index = share.index.map(ASPECT_VI)
-        st.plotly_chart(px.imshow(share.round(2), text_auto=".0%", color_continuous_scale="RdYlGn_r",
+        share.columns = share.columns.map(SENT_VI)
+        st.plotly_chart(px.imshow(share.round(2), text_auto=".0%", color_continuous_scale="Blues",
+                                  labels={"x": "Cảm xúc", "y": "Khía cạnh", "color": "Tỉ trọng"},
                                   aspect="auto", title="Tỉ trọng cảm xúc theo khía cạnh"), width="stretch")
 
 with tab_trend:

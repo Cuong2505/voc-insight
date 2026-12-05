@@ -26,7 +26,7 @@ tags: [aspect-based-sentiment-analysis, onnx, vietnamese]
 
 `vinai/phobert-base-v2` fine-tuned on UIT-ViSFD (10 aspects × 3 sentiments), exported to ONNX
 (`model.onnx`, fp32) plus a dynamically quantized int8 copy (`model.int8.onnx`). Input must be word-segmented with pyvi (see `voc.preprocess.segment`).
-Code, metrics and license notes: the VoC Insight GitHub repository.
+Code, metrics and license notes: https://github.com/Cuong2505/voc-insight
 UIT-ViSFD is for research use only (Phan et al., 2021, arXiv:2105.15079).
 """
 
