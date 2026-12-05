@@ -6,7 +6,7 @@ Aspect-based sentiment analysis (ABSA) for Vietnamese phone reviews: for every c
 10 aspects (battery, camera, performance, service…) it talks about and whether the opinion on each aspect is
 positive, negative or neutral. Results feed a dashboard with trends and complaint-spike alerts.
 
-**Live demo:** _coming soon_ · **Demo video:** _coming soon_
+**Live demo:** <https://voc-insight-vn.streamlit.app> · **Model:** [`aaaafaf/voc-insight-phobert`](https://huggingface.co/aaaafaf/voc-insight-phobert) (ONNX) · **Demo video:** _coming soon_
 
 ![Dashboard demo: analyse a comment, then the overview, trends and alert tabs](reports/figures/demo.gif)
 
@@ -127,9 +127,10 @@ curl -X POST localhost:8000/analyze -H "Content-Type: application/json" \
 #   {"aspect": "PERFORMANCE", "sentiment": "Negative", "confidence": 0.99}, ...]}]}
 ```
 
-**Online demo (Streamlit Community Cloud):** upload the model once with
-`python scripts/upload_model.py <hf-user>/voc-insight-phobert`, then deploy `app/dashboard.py` with the secret
-`VOC_MODEL_REPO = "<hf-user>/voc-insight-phobert"`. Dependencies come from `app/requirements.txt`.
+**Online demo (Streamlit Community Cloud, free):** the model is uploaded once with
+`python scripts/upload_model.py <hf-user>/voc-insight-phobert`, then `app/dashboard.py` is deployed with the
+secret `VOC_MODEL_REPO = "<hf-user>/voc-insight-phobert"` (Python 3.13). Dependencies come from
+`app/requirements.txt` (ONNX Runtime, no PyTorch).
 
 ## Data, model and license
 
@@ -144,4 +145,5 @@ curl -X POST localhost:8000/analyze -H "Content-Type: application/json" \
 - **LLM:** Google Gemini API (zero-shot, responses cached in `reports/llm_cache/`).
 - **Code license:** [AGPL-3.0](LICENSE), the same license as the PhoBERT base model.
 - The fine-tuned weights derive from an AGPL-3.0 model, so anyone serving them must follow AGPL-3.0 terms;
-  they are not stored in this repository.
+  they are not stored in this repository but on [Hugging Face](https://huggingface.co/aaaafaf/voc-insight-phobert)
+  (AGPL-3.0, research use only because of the training data).
