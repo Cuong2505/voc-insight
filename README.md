@@ -8,6 +8,8 @@ positive, negative or neutral. Results feed a dashboard with trends and complain
 
 **Live demo:** _coming soon_ · **Demo video:** _coming soon_
 
+![Dashboard demo: analyse a comment, then the overview, trends and alert tabs](reports/figures/demo.gif)
+
 ## The problem
 
 An e-commerce shop receives thousands of Vietnamese comments a day; customer-care staff cannot read them all.
@@ -140,5 +142,6 @@ curl -X POST localhost:8000/analyze -H "Content-Type: application/json" \
   Nguyen, A. T., *PhoBERT: Pre-trained language models for Vietnamese*, Findings of EMNLP 2020.
 - **Word segmentation:** [pyvi](https://github.com/trungtv/pyvi) (MIT).
 - **LLM:** Google Gemini API (zero-shot, responses cached in `reports/llm_cache/`).
+- **Code license:** [AGPL-3.0](LICENSE), the same license as the PhoBERT base model.
 - The fine-tuned weights derive from an AGPL-3.0 model, so anyone serving them must follow AGPL-3.0 terms;
   they are not stored in this repository.
